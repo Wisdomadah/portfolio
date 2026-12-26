@@ -34,10 +34,9 @@ GitHub Pages requires a repository and a Pages workflow or a correctly configure
 
 ## Activating the CV download
 
-The CV control is intentionally disabled until a final PDF is supplied.
+The supplied CV is published as `public/Adah-Wisdom-Chukwunweikem-CV.pdf`, and `src/App.jsx` uses that path for the download controls.
 
-1. Add the final PDF as `public/Adah-Wisdom-CV.pdf`.
-2. Set `const cvUrl = '/Adah-Wisdom-CV.pdf'` in `src/App.jsx`.
+To replace it later, add the new PDF to `public/` and update `const cvUrl` in `src/App.jsx`.
 
 ## Contact form
 

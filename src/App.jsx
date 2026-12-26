@@ -44,7 +44,7 @@ function App() {
   const [submitError,setSubmitError]=useState('')
   const accessKey=import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
   const formConfigured=Boolean(accessKey && accessKey !== 'your_access_key_here')
-  const cvUrl=null
+  const cvUrl='/Adah-Wisdom-Chukwunweikem-CV.pdf'
   useEffect(()=>{ const close=()=>setMenuOpen(false); window.addEventListener('resize',close); return()=>window.removeEventListener('resize',close)},[])
 
   const handleContactChange=(event)=>{
