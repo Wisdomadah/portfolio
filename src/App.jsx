@@ -77,7 +77,7 @@ function App() {
       return
     }
     if(!formConfigured){
-      setSubmitError('The contact form is waiting for VITE_WEB3FORMS_ACCESS_KEY configuration.')
+      setSubmitError('The contact service is not configured for this deployment. Please use the direct email link or try again later.')
       setSubmitState('error')
       return
     }
