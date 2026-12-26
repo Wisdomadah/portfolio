@@ -76,26 +76,21 @@ function App() {
       setSubmitState('error')
       return
     }
-    if(!formConfigured){
-      setSubmitError('The contact service is not configured for this deployment. Please use the direct email link or try again later.')
-      setSubmitState('error')
-      return
-    }
-
     setSubmitState('sending')
     setSubmitError('')
     try{
-      const response=await fetch('https://api.web3forms.com/submit',{
+      const payload={
+        access_key:accessKey,
+        name,
+        email,
+        subject,
+        message,
+        from_name:'Portfolio Contact Form',
+      }
+      const response=await fetch(formConfigured ? 'https://api.web3forms.com/submit' : '/.netlify/functions/contact',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({
-          access_key:accessKey,
-          name,
-          email,
-          subject,
-          message,
-          from_name:'Portfolio Contact Form',
-        }),
+        body:JSON.stringify(formConfigured ? payload : {name,email,subject,message,from_name:'Portfolio Contact Form'}),
       })
       let result
       try{

@@ -59,10 +59,10 @@ Never commit `.env.local` or paste a real access key into source files or GitHub
 
 1. Open your Netlify site.
 2. Go to **Site configuration** → **Environment variables**.
-3. Add `VITE_WEB3FORMS_ACCESS_KEY` with the access key as its value.
+3. Add `VITE_WEB3FORMS_ACCESS_KEY` with the access key as its value (or `WEB3FORMS_ACCESS_KEY` for server-function-only configuration).
 4. Trigger a new deployment (or redeploy the latest commit).
 
-Vite variables are included in the client bundle; use Web3Forms' restricted/public access-key model and domain restrictions rather than treating the key as server-secret.
+Vite variables are included in the client bundle. The portfolio also includes a Netlify Function fallback that reads `VITE_WEB3FORMS_ACCESS_KEY` or `WEB3FORMS_ACCESS_KEY` on the server. At least one of those variables must be configured in Netlify.
 
 ### Test a submission
 
