@@ -68,9 +68,7 @@ Vite variables are included in the client bundle; use Web3Forms' restricted/publ
 
 After configuring the key locally or on Netlify, open the contact section and submit a valid name, email address, subject and message. A success state is shown only when Web3Forms responds successfully. Test with a known safe email address and confirm delivery in the configured Web3Forms/destination inbox.
 
-Required missing inputs:
-
-- Final CV PDF
+The CV PDF is already included in `public/`.
 
 ## Updating content
 

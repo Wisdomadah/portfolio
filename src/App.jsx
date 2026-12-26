@@ -97,9 +97,14 @@ function App() {
           from_name:'Portfolio Contact Form',
         }),
       })
-      const result=await response.json()
-      if(!response.ok || result.success !== true){
-        throw new Error(result.message || 'Web3Forms could not deliver your message.')
+      let result
+      try{
+        result=await response.json()
+      }catch{
+        throw new Error('Web3Forms returned an unexpected response. Please try again.')
+      }
+      if(!response.ok || result?.success !== true){
+        throw new Error(result?.message || 'Web3Forms could not deliver your message.')
       }
       setFormData({name:'',email:'',subject:'',message:''})
       setSubmitState('success')
