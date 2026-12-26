@@ -150,7 +150,7 @@ function App() {
             <label>Email address<input name="email" type="email" value={formData.email} onChange={handleContactChange} autoComplete="email" required/></label>
             <label>Subject<input name="subject" value={formData.subject} onChange={handleContactChange} required/></label>
             <label>Message<textarea name="message" rows="5" value={formData.message} onChange={handleContactChange} required/></label>
-            <button className="button primary" type="submit" disabled={submitState==='sending' || !formConfigured}>{submitState==='sending' ? 'Sending message...' : 'Send message'} <Arrow/></button>
+            <button className="button primary" type="submit" disabled={submitState==='sending'}>{submitState==='sending' ? 'Sending message...' : 'Send message'} <Arrow/></button>
           </form>
         </div>
       </section>
